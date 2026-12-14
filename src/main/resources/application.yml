@@ -1,0 +1,44 @@
+spring:
+  application:
+    name: vocabverse-sqlite
+  datasource:
+    url: ${DATABASE_URL:jdbc:sqlite:./data/vocabverse.db?foreign_keys=on&busy_timeout=5000}
+    driver-class-name: org.sqlite.JDBC
+    hikari:
+      maximum-pool-size: 1
+      minimum-idle: 1
+      connection-test-query: SELECT 1
+  jpa:
+    database-platform: org.hibernate.community.dialect.SQLiteDialect
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    show-sql: false
+
+server:
+  port: ${PORT:8080}
+  servlet:
+    context-path: /api/v1
+
+jwt:
+  secret: ${JWT_SECRET:local-development-jwt-secret-key-change-before-production-123456}
+  access-token-expiration: ${JWT_ACCESS_TOKEN_EXPIRATION:3600}
+  refresh-token-expiration-days: ${JWT_REFRESH_TOKEN_EXPIRATION_DAYS:30}
+
+dictionary:
+  api:
+    base-url: ${DICTIONARY_API_BASE_URL:https://api.dictionaryapi.dev/api/v2/entries/en}
+
+app:
+  sqlite:
+    data-dir: ${SQLITE_DATA_DIR:./data}
+  cors:
+    allowed-origins: ${APP_CORS_ALLOWED_ORIGINS:http://localhost:3000,http://localhost:5173,http://localhost:8081}
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+    tags-sorter: alpha
